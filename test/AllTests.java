@@ -2,12 +2,19 @@ import ctci.ch01_arrays_strings.P03_URLify;
 import ctci.ch01_arrays_strings.P04_PalindromePermutation;
 import ctci.ch01_arrays_strings.P05_OneAway;
 import ctci.ch01_arrays_strings.P06_StringCompression;
+import ctci.ch01_arrays_strings.P09_StringRotation;
+import java_core.streams.DuplicateTransactionCompositeKey;
+import java_core.streams.DuplicateTransactionCompositeKey.Transaction;
 import java_core.streams.HighestPaidEmployeePerDepartment;
 import java_core.streams.HighestPaidEmployeePerDepartment.Employee;
+import java_core.streams.TopKFrequentElements;
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Lightweight standalone test runner verifying all approaches and edge cases
@@ -32,7 +39,10 @@ public class AllTests {
         testPalindromePermutation();
         testOneAway();
         testStringCompression();
+        testStringRotation();
         testHighestPaidEmployeePerDepartment();
+        testDuplicateTransactionCompositeKey();
+        testTopKFrequentElements();
 
         System.out.printf("Tests completed: %d passed, %d failed.%n", passed, failed);
         if (failed > 0) {
@@ -127,5 +137,47 @@ public class AllTests {
         assertEquals("Asha", toMap.get("Eng").name(), "Streams.toMap.Eng");
         assertEquals("Diana", toMap.get("Sales").name(), "Streams.toMap.Sales");
         assertEquals("Fosos", toMap.get("HR").name(), "Streams.toMap.HR");
+    }
+
+    private static void testStringRotation() {
+        Object[][] cases = {
+                {"apple", "pleap", true},
+                {"waterbottle", "erbottlewat", true},
+                {"camera", "macera", false},
+                {"abc", "abcd", false},
+                {"", "", false}
+        };
+        for (Object[] c : cases) {
+            String s1 = (String) c[0];
+            String s2 = (String) c[1];
+            boolean expected = (boolean) c[2];
+            assertEquals(expected, P09_StringRotation.isRotationBruteForce(s1, s2), "Rotation.brute: " + s1 + "," + s2);
+            assertEquals(expected, P09_StringRotation.isRotation(s1, s2), "Rotation.optimal: " + s1 + "," + s2);
+        }
+    }
+
+    private static void testDuplicateTransactionCompositeKey() {
+        List<Transaction> txns = List.of(
+                new Transaction("A1", "R1", 100),
+                new Transaction("A1", "R1", 200),
+                new Transaction("A2", "R2", 150)
+        );
+        Set<Transaction> expected = Set.of(
+                new Transaction("A1", "R1", 200),
+                new Transaction("A2", "R2", 150)
+        );
+
+        Collection<Transaction> strKey = DuplicateTransactionCompositeKey.deduplicateWithStringKey(txns);
+        Collection<Transaction> recKey = DuplicateTransactionCompositeKey.deduplicateWithRecordKey(txns);
+        assertEquals(expected, new HashSet<>(strKey), "Dedup.stringKey");
+        assertEquals(expected, new HashSet<>(recKey), "Dedup.recordKey");
+    }
+
+    private static void testTopKFrequentElements() {
+        String[] words = {"pay", "upi", "pay", "wallet", "pay", "upi"};
+        Set<String> expected = Set.of("pay", "upi");
+
+        assertEquals(expected, new HashSet<>(TopKFrequentElements.topKFrequentMinHeap(words, 2)), "TopK.minHeap");
+        assertEquals(expected, new HashSet<>(TopKFrequentElements.topKFrequentStreamSort(words, 2)), "TopK.streamSort");
     }
 }
