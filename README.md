@@ -31,6 +31,10 @@ A structured collection of Java solutions for **Cracking the Coding Interview** 
 │   │       ├── P04_QueueViaStacks.java
 │   │       ├── P05_SortStack.java
 │   │       └── P06_AnimalShelter.java
+│   ├── dsa/
+│   │   └── arrays_hashing_sliding_window/
+│   │       ├── LongestSubstringWithoutRepeatingChar.java
+│   │       └── SubarraySumEqualsK.java
 │   └── java_core/
 │       ├── concurrency/
 │       │   ├── NonThreadSafeDemo.java
@@ -81,7 +85,14 @@ A structured collection of Java solutions for **Cracking the Coding Interview** 
 | 3.5 Sort Stack | [P05_SortStack.java](src/ctci/ch03_stacks_queues/P05_SortStack.java) | 1. Single auxiliary stack | $O(N^2)$ | $O(N)$ |
 | 3.6 Animal Shelter | [P06_AnimalShelter.java](src/ctci/ch03_stacks_queues/P06_AnimalShelter.java) | 1. Separate `Dog`/`Cat` queues + timestamp | $O(1)$ | $O(N)$ |
 
-### 4. Core Java — Concurrency & Streams
+### 4. DSA — Arrays, Hashing & Sliding Window
+
+| Problem | File | Approaches | Time | Space |
+| :--- | :--- | :--- | :--- | :--- |
+| Subarray Sum Equals K | [SubarraySumEqualsK.java](src/dsa/arrays_hashing_sliding_window/SubarraySumEqualsK.java) | 1. Brute force<br>2. Prefix sum + frequency map | $O(N^2)$<br>$O(N)$ | $O(1)$<br>$O(N)$ |
+| Longest Substring Without Repeating Chars | [LongestSubstringWithoutRepeatingChar.java](src/dsa/arrays_hashing_sliding_window/LongestSubstringWithoutRepeatingChar.java) | 1. Sliding window + `HashSet`<br>2. Sliding window + last-seen index `HashMap` | $O(N)$<br>$O(N)$ | $O(\min(N,M))$<br>$O(\min(N,M))$ |
+
+### 5. Core Java — Concurrency & Streams
 
 - **Concurrency**:
   - [NonThreadSafeDemo.java](src/java_core/concurrency/NonThreadSafeDemo.java) — Demonstrates `ConcurrentModificationException` on `ArrayList` under concurrent read/write.
@@ -94,6 +105,6 @@ A structured collection of Java solutions for **Cracking the Coding Interview** 
 ## Running Tests
 
 ```bash
-javac -d _out src/ctci/ch01_arrays_strings/*.java src/ctci/ch02_linked_lists/*.java src/ctci/ch03_stacks_queues/*.java src/java_core/concurrency/*.java src/java_core/streams/*.java test/*.java
+javac -d _out src/ctci/ch01_arrays_strings/*.java src/ctci/ch02_linked_lists/*.java src/ctci/ch03_stacks_queues/*.java src/dsa/arrays_hashing_sliding_window/*.java src/java_core/concurrency/*.java src/java_core/streams/*.java test/*.java
 java -cp _out AllTests
 ```

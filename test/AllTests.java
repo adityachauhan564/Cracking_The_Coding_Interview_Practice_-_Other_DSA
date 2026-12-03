@@ -22,6 +22,8 @@ import ctci.ch03_stacks_queues.P05_SortStack;
 import ctci.ch03_stacks_queues.P06_AnimalShelter.AnimalQueue;
 import ctci.ch03_stacks_queues.P06_AnimalShelter.Cat;
 import ctci.ch03_stacks_queues.P06_AnimalShelter.Dog;
+import dsa.arrays_hashing_sliding_window.LongestSubstringWithoutRepeatingChar;
+import dsa.arrays_hashing_sliding_window.SubarraySumEqualsK;
 import java_core.streams.DuplicateTransactionCompositeKey;
 import java_core.streams.DuplicateTransactionCompositeKey.Transaction;
 import java_core.streams.HighestPaidEmployeePerDepartment;
@@ -66,6 +68,8 @@ public class AllTests {
         testHighestPaidEmployeePerDepartment();
         testDuplicateTransactionCompositeKey();
         testTopKFrequentElements();
+        testSubarraySumEqualsK();
+        testLongestSubstringWithoutRepeatingChar();
 
         System.out.printf("Tests completed: %d passed, %d failed.%n", passed, failed);
         if (failed > 0) {
@@ -340,5 +344,42 @@ public class AllTests {
         assertEquals("Whiskers", shelter.dequeueAny().getName(), "Ch03.P06.any");
         assertEquals("Rex", shelter.dequeueDog().getName(), "Ch03.P06.dog");
         assertEquals("Mittens", shelter.dequeueCat().getName(), "Ch03.P06.cat");
+    }
+
+    private static void testSubarraySumEqualsK() {
+        int[][] inputs = {
+                {1, -1, 1, 1},
+                {1, 0, 1, 0, 1},
+                {5},
+                {-1, -2, -3},
+                {}
+        };
+        int[] ks = {1, 2, 5, 0, 0};
+        int[] expected = {5, 4, 1, 0, 0};
+
+        for (int i = 0; i < inputs.length; i++) {
+            assertEquals(expected[i], SubarraySumEqualsK.subarraySumBruteForce(inputs[i], ks[i]),
+                    "SubarraySum.bruteForce." + i);
+            assertEquals(expected[i], SubarraySumEqualsK.subarraySum(inputs[i], ks[i]),
+                    "SubarraySum.prefixSum." + i);
+        }
+        assertEquals(0, SubarraySumEqualsK.subarraySumBruteForce(null, 0), "SubarraySum.bruteForce.null");
+        assertEquals(0, SubarraySumEqualsK.subarraySum(null, 0), "SubarraySum.prefixSum.null");
+    }
+
+    private static void testLongestSubstringWithoutRepeatingChar() {
+        String[] inputs = {"abcabcbb", "bbbbb", "pwwkew", "abba", "a", ""};
+        int[] expected = {3, 1, 3, 2, 1, 0};
+
+        for (int i = 0; i < inputs.length; i++) {
+            assertEquals(expected[i], LongestSubstringWithoutRepeatingChar.lengthOfLongestSubstringSet(inputs[i]),
+                    "LongestSubstring.set." + i);
+            assertEquals(expected[i], LongestSubstringWithoutRepeatingChar.lengthOfLongestSubstringMap(inputs[i]),
+                    "LongestSubstring.map." + i);
+        }
+        assertEquals(0, LongestSubstringWithoutRepeatingChar.lengthOfLongestSubstringSet(null),
+                "LongestSubstring.set.null");
+        assertEquals(0, LongestSubstringWithoutRepeatingChar.lengthOfLongestSubstringMap(null),
+                "LongestSubstring.map.null");
     }
 }
